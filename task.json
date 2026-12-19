@@ -1,0 +1,20 @@
+{
+  "task_name": "ai-task-zack-d-blister-film",
+  "summary_uz": "Zack D Films uslubligida asl 3D qisqa videoni ishlab chiqib, yakuniy .mp4 faylni output/ papkasiga joylash.",
+  "user_goal": "Extract input/zack-d-films-style.zip into work/ and copy kit/ into a fresh project folder outside the skill directory. Install Node.js 20+, ffmpeg, Python 3.9+, python3-venv, and Chromium/Chrome; set CHROME_PATH and run PUPPETEER_SKIP_DOWNLOAD=1 npm install then npm run setup. Independently choose an original Zack D Films-style everyday-body topic such as How a Blister Forms and write an original English narration script: 5-8 sentences, hook-first, no greetings, one sentence per shot, numbers written as words. Create story.json with captions true, sfx true, voice en-US-AndrewNeural, rate +8%, gap 0.18. Generate voiceover with npm run voice, producing timeline.json, captions and sound/mix.wav. Choose a lead man (Man A or B) with a custom plain shirt and hair colour. Write film.js using only bundled models (manA.glb, manB.glb, anatomy and props) plus simple three.js shapes; define film.subject for every line and implement pure function film.act(t) so something visible changes in every shot; register hand contacts with film.contact. Run npm run stills and inspect every still; run npm run sheet and inspect out/sheet.jpg; run npm run pencheck until PENCHECK PASS; run npm run bench and report the estimate. Render the full film into out/final.mp4 using all 4 CPU cores where supported, keeping intermediates in work/. Run npm run check until ALL GATES PASS: 30 fps, 9:16, frame count matches voice, sound present, loudness -14 LUFS +/- 1, no flash frames, no shader errors, contact sheet exists. Copy the verified file to output/output.mp4, verify with ffprobe, and call finish() with output/output.mp4 as the single deliverable.",
+  "agreed_plan": "Step 1: mkdir -p work output; unzip -o input/zack-d-films-style.zip -d work/skill; cp -r work/skill/kit work/project; cd work/project. Step 2: apt-get update && apt-get install -y nodejs npm ffmpeg python3 python3-venv chromium-browser; if node version < 20, install Node 20 via nodesource. export CHROME_PATH=$(which chromium || which google-chrome); PUPPETEER_SKIP_DOWNLOAD=1 npm install; npm run setup. Step 3: agent selects an original Zack D Films-style body topic and writes story.json lines with exact narration words. Step 4: npm run voice (edge-tts, no user recording), verify timeline.json and sound/mix.wav length. Step 5: set character look (Man A/B, shirt and hair colour); write film.js with film.subject per line and pure film.act(t) using film.line, film.at, film.k, film.word; pose man and solve grips, register contacts via film.contact. Step 6: run npm run stills and inspect all images; run npm run sheet and inspect out/sheet.jpg; run npm run pencheck until PENCHECK PASS; run npm run bench and report time estimate; fix film.js/story.json and repeat if any gate fails. Step 7: render full film into out/final.mp4 at final/cloud quality with --jobs=4 parallel workers where supported; keep intermediates in work/. Step 8: run npm run check until ALL GATES PASS; run ffprobe on the MP4 to confirm 1080x1920, 30 fps, H.264/AAC and audio. Step 9: cp out/final.mp4 output/output.mp4 and call finish() delivering output/output.mp4.",
+  "ai_provider": "openai",
+  "ai_base_url": "https://openrouter.ai/api/v1",
+  "model_name": "nvidia/nemotron-3.5-super-vl:free",
+  "max_iterations": 35,
+  "expected_inputs": [
+    "zack-d-films-style.zip"
+  ],
+  "chunked_files": [
+    {
+      "name": "zack-d-films-style.zip",
+      "chunkPrefix": "input/chunks/zack-d-films-style.zip.part",
+      "totalChunks": 7
+    }
+  ]
+}
